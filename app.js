@@ -1,4 +1,4 @@
-JavaScript
+
 
 // CRYPTO HUNTER AI - NAVIGATION ENGINE
 
