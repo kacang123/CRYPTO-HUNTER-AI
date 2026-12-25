@@ -108,20 +108,20 @@ document.addEventListener("DOMContentLoaded", () => {
     main.innerHTML = pages[page] || homeContent;
   }
 
-  nav.querySelectorAll("span").forEach(item => {
-    const label = item.innerText.trim();
-    const page = ["Beranda", "Scanner", "Watchlist", "Pengaturan"]
-      .find(name => label.includes(name));
+  Array.from(nav.children).forEach(item => {
+  const label = item.querySelector("small")?.textContent.trim();
+  const allowed = ["Beranda", "Scanner", "Watchlist", "Pengaturan"];
 
-    if (!page) return;
+  if (!allowed.includes(label)) return;
 
-    item.addEventListener("click", () => {
-      nav.querySelectorAll("span").forEach(el =>
-        el.classList.remove("active")
-      );
-      item.classList.add("active");
-      showPage(page);
-      window.scrollTo(0, 0);
+  item.addEventListener("click", () => {
+    Array.from(nav.children).forEach(el => {
+      el.classList.remove("active");
     });
+
+    item.classList.add("active");
+    showPage(label);
+    window.scrollTo(0, 0);
   });
+});
 });
