@@ -125,3 +125,50 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 });
+document.addEventListener("click", async (e) => {
+  const item = e.target.closest(".bottom-nav span");
+  if (!item || !item.innerText.includes("Scanner")) return;
+
+  const main = document.querySelector("main");
+  const status = main.querySelector(".status");
+  const panels = main.querySelectorAll(".panel");
+  const result = panels[2];
+
+  if (!status || !result) return;
+
+  status.textContent = "MENGHUBUNGKAN...";
+
+  try {
+    const response = await fetch(
+      "https://www.tokocrypto.com/open/v1/common/symbols"
+    );
+
+    if (!response.ok) throw new Error("HTTP " + response.status);
+
+    const json = await response.json();
+
+    const pairs = json.data.list.filter(p =>
+      p.quoteAsset === "USDT" &&
+      Number(p.spotTradingEnable) === 1
+    );
+
+    status.textContent = "DATA TERHUBUNG";
+    status.style.color = "#58d6b1";
+
+    result.innerHTML = "<h3>Daftar pair USDT</h3>";
+
+    const count = document.createElement("p");
+    count.textContent = "Total: " + pairs.length + " pair";
+    result.appendChild(count);
+
+    pairs.forEach(p => {
+      const row = document.createElement("p");
+      row.textContent = p.baseAsset + " / USDT";
+      result.appendChild(row);
+    });
+
+  } catch (error) {
+    status.textContent = "KONEKSI GAGAL";
+    result.textContent = error.message;
+  }
+});
