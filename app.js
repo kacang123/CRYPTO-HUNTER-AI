@@ -121,14 +121,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
     item.classList.add("active");
     showPage(label);
+
+if (label === "Scanner") {
+  scanMarket();
+}
     window.scrollTo(0, 0);
   });
 });
 });
-document.addEventListener("click", async (e) => {
-  const item = Array.from(document.querySelector(".bottom-nav").children).find(el => el.contains(e.target));
-  if (!item || !item.innerText.includes("Scanner")) return;
-
+async function scanMarket() {
   const main = document.querySelector("main");
   const status = main.querySelector(".status");
   const panels = main.querySelectorAll(".panel");
@@ -171,4 +172,4 @@ document.addEventListener("click", async (e) => {
     status.textContent = "KONEKSI GAGAL";
     result.textContent = error.message;
   }
-});
+}
