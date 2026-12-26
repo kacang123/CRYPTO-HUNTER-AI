@@ -126,7 +126,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 });
 document.addEventListener("click", async (e) => {
-  const item = e.target.closest(".bottom-nav span");
+  const item = Array.from(document.querySelector(".bottom-nav").children).find(el => el.contains(e.target));
   if (!item || !item.innerText.includes("Scanner")) return;
 
   const main = document.querySelector("main");
