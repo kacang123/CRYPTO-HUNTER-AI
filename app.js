@@ -141,7 +141,7 @@ async function scanMarket() {
 
   try {
     const response = await fetch(
-      "/api/symbols"
+      "https://www.tokocrypto.com/open/v1/common/symbols"
     );
 
     if (!response.ok) throw new Error("HTTP " + response.status);
