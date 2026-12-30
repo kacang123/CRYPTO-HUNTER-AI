@@ -2,11 +2,19 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
-    if (url.pathname === "/api/symbols") {
+    const endpoints = {
+      "/api/symbols":
+        "https://www.tokocrypto.com/open/v1/common/symbols",
+
+      "/api/test-klines":
+        "https://www.tokocrypto.site/api/v3/klines?symbol=BTCUSDT&interval=1h&limit=5"
+    };
+
+    const endpoint = endpoints[url.pathname];
+
+    if (endpoint) {
       try {
-        const response = await fetch(
-          "https://www.tokocrypto.com/open/v1/common/symbols"
-        );
+        const response = await fetch(endpoint);
 
         if (!response.ok) {
           throw new Error("Tokocrypto HTTP " + response.status);
